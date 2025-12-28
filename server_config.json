@@ -1,0 +1,161 @@
+{
+  "server_info": {
+    "project_name": "my_server_setup",
+    "environment": "production",
+    "description": "Server setup configuration"
+  },
+  "installation": {
+    "setup_utils": false,
+    "system_aliases": false,
+    "java": true,
+    "mysql": false,
+    "mysql_password_setup": false,
+    "tomcat": true,
+    "tomcat_lib_jars": true,
+    "ssl": false,
+    "ssl_renewal": false
+  },
+  "monitoring": {
+    "tomcat_monitor": false,
+    "mysql_monitor": false
+  },
+  "ssl_config": {
+    "enabled": true,
+    "domains": [
+      {
+        "name": "example.com",
+        "email": "team@example.com",
+        "enable_renewal": true,
+        "renewal_email_notifications": true
+      }
+    ],
+    "auto_renewal": {
+      "enabled": true,
+      "check_interval": "daily",
+      "days_before_expiry": 30
+    }
+  },
+  "mysql_config": {
+    "version": "8.0",
+    "root_password_file": "/path/to/mysql_root_password.txt",
+    "create_databases": []
+  },
+  "tomcat_config": {
+    "version": "9",
+    "http_port": 8080,
+    "https_port": 8443,
+    "shutdown_port": 8005,
+    "jar_source_directory": "./tomcat_jars"
+  },
+  "installation_order": [
+    "setup_utils",
+    "system_aliases",
+    "java",
+    "mysql",
+    "mysql_password_setup",
+    "mysql_monitor",
+    "tomcat",
+    "tomcat_lib_jars",
+    "tomcat_monitor",
+    "ssl",
+    "ssl_renewal"
+  ],
+  "presets": {
+    "full_stack": {
+      "description": "Complete server setup with all components",
+      "installation": {
+        "setup_utils": true,
+        "system_aliases": true,
+        "java": true,
+        "mysql": true,
+        "mysql_password_setup": true,
+        "tomcat": true,
+        "tomcat_lib_jars": true,
+        "ssl": true,
+        "ssl_renewal": true
+      },
+      "monitoring": {
+        "tomcat_monitor": true,
+        "mysql_monitor": true
+      }
+    },
+    "web_server_only": {
+      "description": "Java web server without database",
+      "installation": {
+        "java": true,
+        "tomcat": true,
+        "tomcat_lib_jars": true,
+        "ssl": true,
+        "ssl_renewal": true
+      },
+      "monitoring": {
+        "tomcat_monitor": true
+      }
+    },
+    "database_only": {
+      "description": "MySQL database server only",
+      "installation": {
+        "mysql": true,
+        "mysql_password_setup": true
+      },
+      "monitoring": {
+        "mysql_monitor": true
+      }
+    },
+    "minimal": {
+      "description": "Minimal setup - Java and Tomcat only",
+      "installation": {
+        "java": true,
+        "tomcat": true,
+        "tomcat_lib_jars": true
+      }
+    },
+    "tomcat_only": {
+      "description": "Install/reinstall Tomcat only",
+      "installation": {
+        "tomcat": true,
+        "tomcat_lib_jars": true
+      }
+    },
+    "ssl_only": {
+      "description": "Setup SSL certificates only",
+      "installation": {
+        "ssl": true
+      }
+    },
+    "ssl_renewal_only": {
+      "description": "Setup SSL auto-renewal only",
+      "installation": {
+        "ssl_renewal": true
+      }
+    },
+    "ssl_full": {
+      "description": "Setup SSL certificates and auto-renewal",
+      "installation": {
+        "ssl": true,
+        "ssl_renewal": true
+      }
+    },
+    "mysql_only": {
+      "description": "Install MySQL only",
+      "installation": {
+        "mysql": true,
+        "mysql_password_setup": true
+      }
+    },
+    "java_only": {
+      "description": "Install Java only",
+      "installation": {
+        "java": true
+      }
+    },
+    "monitoring_only": {
+      "description": "Setup monitoring for Tomcat and MySQL",
+      "installation": {},
+      "monitoring": {
+        "tomcat_monitor": true,
+        "mysql_monitor": true
+      }
+    }
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "server_info": {
+    "project_name": "my_server_setup",
+    "environment": "production",
+    "description": "MyServerSetup Production Server - Main Setup"
+  },
+
+  "installation": {
+    "setup_utils": false,
+    "system_aliases": false,
+    "java": true,
+    "mysql": false,
+    "mysql_password_setup": false,
+    "tomcat": true,
+    "tomcat_lib_jars": true,
+    "ssl": false,
+    "ssl_renewal": false
+  },
+
+  "monitoring": {
+    "tomcat_monitor": false,
+    "mysql_monitor": false
+  },
+
+  "ssl_config": {
+    "enabled": true,
+    "domains": [
+      {
+        "name": "example.com",
+        "email": "admin@example.com",
+        "enable_renewal": true,
+        "renewal_email_notifications": false
+      },
+      {
+        "name": "app.example.com",
+        "email": "admin@example.com",
+        "enable_renewal": true,
+        "renewal_email_notifications": false
+      }
+    ],
+    "auto_renewal": {
+      "enabled": true,
+      "check_interval": "daily",
+      "days_before_expiry": 30
+    }
+  },
+
+  "mysql_config": {
+    "version": "8.0",
+    "root_password_file": "/root/.mysql_password",
+    "create_databases": []
+  },
+
+  "tomcat_config": {
+    "version": "9",
+    "http_port": 8080,
+    "https_port": 8443,
+    "shutdown_port": 8005,
+    "jar_source_directory": "./tomcat_jars"
+  },
+
+  "installation_order": [
+    "java",
+    "tomcat",
+    "tomcat_lib_jars"
+  ]
+}

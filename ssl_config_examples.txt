@@ -1,0 +1,246 @@
+# SSL Configuration Examples
+# Copy the appropriate example to ssl_config.env
+
+═══════════════════════════════════════════════════════════════════
+EXAMPLE 1: Local Development Server
+═══════════════════════════════════════════════════════════════════
+
+DOMAIN="local.example.com"
+EMAIL="admin@example.com"
+EMAIL_RECIPIENTS="beingpranesh@gmail.com nrk.karthicknrk@gmail.com"
+
+CERT_DIR="/opt/tomcat/latest/conf"
+CERT_OWNER="tomcat"
+CERT_GROUP="tomcat"
+CERT_PERMISSIONS="640"
+SERVICES="tomcat"
+
+EMAIL_FROM="team@example.com"
+RENEWAL_DAYS=30
+
+ENABLE_PYTHON="false"
+PYTHON_CERT_DIR="/opt/python"
+PYTHON_OWNER="python"
+PYTHON_GROUP="python"
+PYTHON_SERVICES="drive_python.service"
+
+═══════════════════════════════════════════════════════════════════
+EXAMPLE 2: Production Server
+═══════════════════════════════════════════════════════════════════
+
+DOMAIN="production.example.com"
+EMAIL="admin@example.com"
+EMAIL_RECIPIENTS="beingpranesh@gmail.com nrk.karthicknrk@gmail.com ops@example.com"
+
+CERT_DIR="/opt/tomcat/latest/conf"
+CERT_OWNER="tomcat"
+CERT_GROUP="tomcat"
+CERT_PERMISSIONS="640"
+SERVICES="tomcat"
+
+EMAIL_FROM="team@example.com"
+RENEWAL_DAYS=30
+
+ENABLE_PYTHON="false"
+PYTHON_CERT_DIR="/opt/python"
+PYTHON_OWNER="python"
+PYTHON_GROUP="python"
+PYTHON_SERVICES="drive_python.service"
+
+═══════════════════════════════════════════════════════════════════
+EXAMPLE 3: Staging Server
+═══════════════════════════════════════════════════════════════════
+
+DOMAIN="staging.example.com"
+EMAIL="admin@example.com"
+EMAIL_RECIPIENTS="beingpranesh@gmail.com nrk.karthicknrk@gmail.com"
+
+CERT_DIR="/opt/tomcat/latest/conf"
+CERT_OWNER="tomcat"
+CERT_GROUP="tomcat"
+CERT_PERMISSIONS="640"
+SERVICES="tomcat"
+
+EMAIL_FROM="team@example.com"
+RENEWAL_DAYS=30
+
+ENABLE_PYTHON="false"
+PYTHON_CERT_DIR="/opt/python"
+PYTHON_OWNER="python"
+PYTHON_GROUP="python"
+PYTHON_SERVICES="drive_python.service"
+
+═══════════════════════════════════════════════════════════════════
+EXAMPLE 4: Server with Python + Tomcat
+═══════════════════════════════════════════════════════════════════
+
+DOMAIN="drive.example.com"
+EMAIL="admin@example.com"
+EMAIL_RECIPIENTS="beingpranesh@gmail.com nrk.karthicknrk@gmail.com"
+
+CERT_DIR="/opt/tomcat/latest/conf"
+CERT_OWNER="tomcat"
+CERT_GROUP="tomcat"
+CERT_PERMISSIONS="640"
+SERVICES="tomcat"
+
+EMAIL_FROM="team@example.com"
+RENEWAL_DAYS=30
+
+ENABLE_PYTHON="true"                        # ← ENABLED
+PYTHON_CERT_DIR="/opt/python"
+PYTHON_OWNER="python"
+PYTHON_GROUP="python"
+PYTHON_SERVICES="drive_python.service"
+
+═══════════════════════════════════════════════════════════════════
+EXAMPLE 5: Account Server
+═══════════════════════════════════════════════════════════════════
+
+DOMAIN="account.example.com"
+EMAIL="admin@example.com"
+EMAIL_RECIPIENTS="beingpranesh@gmail.com nrk.karthicknrk@gmail.com"
+
+CERT_DIR="/opt/tomcat/latest/conf"
+CERT_OWNER="tomcat"
+CERT_GROUP="tomcat"
+CERT_PERMISSIONS="640"
+SERVICES="tomcat"
+
+EMAIL_FROM="team@example.com"
+RENEWAL_DAYS=30
+
+ENABLE_PYTHON="false"
+PYTHON_CERT_DIR="/opt/python"
+PYTHON_OWNER="python"
+PYTHON_GROUP="python"
+PYTHON_SERVICES="drive_python.service"
+
+═══════════════════════════════════════════════════════════════════
+EXAMPLE 6: Sign Server
+═══════════════════════════════════════════════════════════════════
+
+DOMAIN="sign.example.com"
+EMAIL="admin@example.com"
+EMAIL_RECIPIENTS="beingpranesh@gmail.com nrk.karthicknrk@gmail.com"
+
+CERT_DIR="/opt/tomcat/latest/conf"
+CERT_OWNER="tomcat"
+CERT_GROUP="tomcat"
+CERT_PERMISSIONS="640"
+SERVICES="tomcat"
+
+EMAIL_FROM="team@example.com"
+RENEWAL_DAYS=30
+
+ENABLE_PYTHON="false"
+PYTHON_CERT_DIR="/opt/python"
+PYTHON_OWNER="python"
+PYTHON_GROUP="python"
+PYTHON_SERVICES="drive_python.service"
+
+═══════════════════════════════════════════════════════════════════
+EXAMPLE 7: SEO Bot Server
+═══════════════════════════════════════════════════════════════════
+
+DOMAIN="seobot.example.com"
+EMAIL="admin@example.com"
+EMAIL_RECIPIENTS="beingpranesh@gmail.com nrk.karthicknrk@gmail.com"
+
+CERT_DIR="/opt/tomcat/latest/conf"
+CERT_OWNER="tomcat"
+CERT_GROUP="tomcat"
+CERT_PERMISSIONS="640"
+SERVICES="tomcat"
+
+EMAIL_FROM="team@example.com"
+RENEWAL_DAYS=30
+
+ENABLE_PYTHON="false"
+PYTHON_CERT_DIR="/opt/python"
+PYTHON_OWNER="python"
+PYTHON_GROUP="python"
+PYTHON_SERVICES="drive_python.service"
+
+═══════════════════════════════════════════════════════════════════
+EXAMPLE 8: Development/Test Server
+═══════════════════════════════════════════════════════════════════
+
+DOMAIN="dev.example.com"
+EMAIL="admin@example.com"
+EMAIL_RECIPIENTS="beingpranesh@gmail.com"    # Only dev team
+
+CERT_DIR="/opt/tomcat/latest/conf"
+CERT_OWNER="tomcat"
+CERT_GROUP="tomcat"
+CERT_PERMISSIONS="640"
+SERVICES="tomcat"
+
+EMAIL_FROM="team@example.com"
+RENEWAL_DAYS=30
+
+ENABLE_PYTHON="false"
+PYTHON_CERT_DIR="/opt/python"
+PYTHON_OWNER="python"
+PYTHON_GROUP="python"
+PYTHON_SERVICES="drive_python.service"
+
+═══════════════════════════════════════════════════════════════════
+WHAT CHANGES BETWEEN SERVERS?
+═══════════════════════════════════════════════════════════════════
+
+ALWAYS CHANGE:
+  ✓ DOMAIN                 (different per server)
+
+SOMETIMES CHANGE:
+  ⚬ EMAIL_RECIPIENTS       (different teams/people)
+  ⚬ ENABLE_PYTHON          (if server has Python services)
+  ⚬ PYTHON_SERVICES        (if different Python service name)
+
+NEVER CHANGE:
+  ✗ CERT_DIR               (standard across all servers)
+  ✗ CERT_OWNER             (always tomcat)
+  ✗ CERT_GROUP             (always tomcat)
+  ✗ CERT_PERMISSIONS       (always 640)
+  ✗ SERVICES               (always tomcat)
+  ✗ EMAIL_FROM             (always team@example.com)
+  ✗ RENEWAL_DAYS           (always 30)
+
+═══════════════════════════════════════════════════════════════════
+HOW TO USE THESE EXAMPLES
+═══════════════════════════════════════════════════════════════════
+
+1. Pick the example that matches your server type
+2. Copy it to ssl_config.env
+3. Update the DOMAIN line
+4. Update EMAIL_RECIPIENTS if needed
+5. Run: bash ssl_certbot_config.sh --dry-run
+6. Run: bash ssl_certbot_config.sh
+
+Example:
+  $ cp ssl_config_examples.txt temp.txt
+  $ # Copy EXAMPLE 2 content
+  $ nano ssl_config.env
+  $ # Paste and modify DOMAIN
+  $ bash ssl_certbot_config.sh --dry-run
+  $ bash ssl_certbot_config.sh
+
+═══════════════════════════════════════════════════════════════════
+QUICK SETUP FOR NEW SERVER
+═══════════════════════════════════════════════════════════════════
+
+# Step 1: Copy current config as template
+cp ssl_config.env ssl_config.env.backup
+
+# Step 2: Edit domain
+sed -i 's/DOMAIN=".*"/DOMAIN="newserver.example.com"/' ssl_config.env
+
+# Step 3: Verify
+bash ssl_certbot_config.sh --dry-run
+
+# Step 4: Install
+bash ssl_certbot_config.sh
+
+═══════════════════════════════════════════════════════════════════
+
+Need help? Check SSL_SETUP_GUIDE.md or SSL_QUICK_REFERENCE.md

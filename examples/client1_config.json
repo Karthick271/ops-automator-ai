@@ -1,0 +1,75 @@
+{
+  "server_info": {
+    "project_name": "client1",
+    "environment": "production",
+    "description": "Client 1 Production Server"
+  },
+
+  "installation": {
+    "setup_utils": true,
+    "system_aliases": true,
+    "java": true,
+    "mysql": true,
+    "mysql_password_setup": true,
+    "tomcat": true,
+    "tomcat_lib_jars": true,
+    "ssl": true,
+    "ssl_renewal": true
+  },
+
+  "monitoring": {
+    "tomcat_monitor": true,
+    "mysql_monitor": true
+  },
+
+  "ssl_config": {
+    "enabled": true,
+    "domains": [
+      {
+        "name": "client1.com",
+        "email": "admin@client1.com",
+        "enable_renewal": true,
+        "renewal_email_notifications": true
+      },
+      {
+        "name": "www.client1.com",
+        "email": "admin@client1.com",
+        "enable_renewal": true,
+        "renewal_email_notifications": true
+      }
+    ],
+    "auto_renewal": {
+      "enabled": true,
+      "check_interval": "daily",
+      "days_before_expiry": 30
+    }
+  },
+
+  "mysql_config": {
+    "version": "8.0",
+    "root_password_file": "/root/.mysql_password",
+    "create_databases": ["client1_db", "client1_analytics"]
+  },
+
+  "tomcat_config": {
+    "version": "9",
+    "http_port": 8080,
+    "https_port": 8443,
+    "shutdown_port": 8005,
+    "jar_source_directory": "./tomcat_jars"
+  },
+
+  "installation_order": [
+    "setup_utils",
+    "system_aliases",
+    "java",
+    "mysql",
+    "mysql_password_setup",
+    "mysql_monitor",
+    "tomcat",
+    "tomcat_lib_jars",
+    "tomcat_monitor",
+    "ssl",
+    "ssl_renewal"
+  ]
+}

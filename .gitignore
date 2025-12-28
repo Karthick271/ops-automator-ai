@@ -1,0 +1,73 @@
+# Server-specific SSH key scripts (keep only example template)
+add_ssh_key_to_dev.sh
+add_ssh_key_to_local.sh
+add_ssh_key_to_new.sh
+add_ssh_key_to_seobot.sh
+add_ssh_key_to_sign.sh
+add_ssh_key_to_server.sh
+# Keep: add_ssh_key_to_example.sh (template)
+
+# Server-specific SSL setup scripts (keep only universal)
+setup_ssl_for_dev.sh
+setup_ssl_for_local.sh
+# Keep: setup_ssl_universal.sh (generic)
+
+# Server credentials (NEVER commit these!)
+.dev_server_credentials
+.server_credentials
+.new_server_credentials
+.sign_server_credentials
+.seobot_server_credentials
+*_server_credentials
+
+add_ssh_key_*
+# Deployment-specific scripts with hardcoded servers
+deploy_dev_server.sh
+deploy_new_server.sh
+# Keep: deploy_remote.sh (if generic)
+
+# Backups
+*.backup
+*.backup-*
+*.bak
+*.old
+server.xml.backup*
+setenv.sh.backup*
+
+# Tomcat archives
+tomcat-backup-*.tar.gz
+tomcat-prod-backup-*.tar.gz
+*.tar.gz
+
+# Logs
+*.log
+catalina.out
+
+# Temporary files
+*.tmp
+*.temp
+.DS_Store
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Server setup archives
+server_setup.zip
+
+# Build artifacts
+*.war
+*.jar
+!tomcat_jars/*.jar
+
+# SSL certificates and keys (auto-generated)
+*.pem
+*.key
+*.crt
+*.csr
+
+# Environment-specific configs
+ssl_config.env
